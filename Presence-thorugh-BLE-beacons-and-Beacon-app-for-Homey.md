@@ -6,7 +6,7 @@ if you can meet the following requirements, the answer is yes!
 * The signal of the beacon is received directly by Homey thanks to its BLE transceiver. If the house is more than 150 square meters (1600 sq. ft), the beacon signal may not be strong enough to reach Homey from every zone of the house (when Homey and the Beacon app do not receive the signal for a while, they consider the person absent).
 * The presence detection is very accurate however it is subject to a time delay. Using default parameters, the transition absent->present may require up to 25 seconds. The transition present->absent requires two minutes.
 
-Not sure yet? You can install on your smartphone the Beacon Simulator app (https://play.google.com/store/apps/details?id=net.alea.beaconsimulator). This will allow you to test the Beacon app without purchasing the beacons in advance.
+Not sure yet? You can install on your smartphone the [Beacon Simulator app](https://play.google.com/store/apps/details?id=net.alea.beaconsimulator). This will allow you to test the Beacon app without purchasing the beacons in advance.
 ## The proximity device: beacon  
 A beacon is a small device that repeatedly transmits the same Bluetooth Low Energy (BLE) signal at regular intervals. This signal consists of a short sequence of bytes. The format of the sequence is defined by a protocol. The two most common protocols that beacons use are iBeacon by Apple and Eddystone by Google. The Beacon App supports both. Moreover, the Beacon App can use any generic BLE peripheral identifying it by the combination of address and name.
 ## Buying beacons  
@@ -15,14 +15,14 @@ You can buy beacons from popular manufacturers straight from the web.
 The following table reports some characteristics of beacons tested with the Beacon app.
 | Manufacturer | Models| iBeacon | Eddystone UID | Eddystone EID (secure, not-trackable version of Eddystone protocol) | Battery type and level in Homey | Pros | Cons | Max range (Through concrete) |
  --- | --- | --- | --- | --- | --- | --- | --- | ---
-| BlueUp | Mini, Maxi, Forte, Tag, Sensor, Card | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Very complete, they run out of the box | Cheap appearance | |
+| [BlueUp](https://www.blueupbeacons.com/index.php?page=products) | Mini, Maxi, Forte, Tag, Sensor, Card | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Very complete, they run out of the box | Cheap appearance | |
 | iTag | | | | | | | | 5m |
 | Keeper | | | | | | | | 8m |
 | Lapa | | | | | | | | ?m |
-| Minew | C6, E8 | :heavy_check_mark: | :heavy_check_mark: | | :heavy_check_mark: | Compact casing, good price | Not very strong signal | |
+| [Minew](https://www.minew.com/bluetooth-beacons) | C6, E8 | :heavy_check_mark: | :heavy_check_mark: | | :heavy_check_mark: | Compact casing, good price | Not very strong signal | |
 | Needis | Min | | | | | | | 3m |
 | Tile | Mate, Pro | | | | | | | 8m |
-| Teltonika or ELA Innovation | Blue Slim ID | :heavy_check_mark: | :heavy_check_mark: | | | Very thin (2.4 mm), waterproof | Expensive (the battery is not replaceable) | | 
+| [Teltonika](https://teltonika-networks.com/products/accessories/bluetooth-sensors/) or [ELA Innovation](https://elainnovation.com/products-catalog/?lang=en) | Blue Slim ID | :heavy_check_mark: | :heavy_check_mark: | | | Very thin (2.4 mm), waterproof | Expensive (the battery is not replaceable) | | 
 
 :information_source: The beacons must be configured with the tools provides by the Beacon manufacturer. Very often these tools are Smartphone apps that configure the beacon via Bluetooth. Make sure that the app for your smartphone type (whether it's Android or iOS) exists.  
 :information_source: Some beacons must be configured via NFC; in this case, make sure your smartphone has a NFC reader.
