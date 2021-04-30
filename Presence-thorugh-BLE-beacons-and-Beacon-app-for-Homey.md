@@ -10,16 +10,6 @@ Not sure yet? You can install on your smartphone the Beacon Simulator app (https
 ## The proximity device: beacon  
 A beacon is a small device that repeatedly transmits the same Bluetooth Low Energy (BLE) signal at regular intervals. This signal consists of a short sequence of bytes. The format of the sequence is defined by a protocol. The two most common protocols that beacons use are iBeacon by Apple and Eddystone by Google. The Beacon App supports both. Moreover, the Beacon App can use any generic BLE peripheral identifying it by the combination of address and name.
 ## Buying beacons  
-You can add the `generic beacons` i documentated in the readme.
-Beacon name	Max range (through concrete)
-iTag	5m
-Keeper	8m
-Lapa	?m
-Nedis mini	3m
-Nordic nRF51822	5m
-Tile Mate	8m
-Tile Pro	8m
-
 As the technology becomes more popular, a growing number of companies are looking to produce beacons.  
 You can buy beacons from popular manufacturers straight from the web.  
 The following table reports some characteristics of beacons tested with the Beacon app.
@@ -34,14 +24,13 @@ The following table reports some characteristics of beacons tested with the Beac
 | Tile | Mate, Pro | | | | | | | 8m |
 | Teltonika or ELA Innovation | Blue Slim ID | :heavy_check_mark: | :heavy_check_mark: | | | Very thin (2.4 mm), waterproof | Expensive (the battery is not replaceable) | | 
 
-Some hints:  
-The beacons must be configured with the tools provides by the Beacon manufacturer. Very often these tools are Smartphone apps that configure the beacon via Bluetooth. Make sure that the app for your smartphone type (whether it's Android or iOS) exists.  
-Some beacons must be configured via NFC; in this case, make sure your smartphone has a NFC reader.
+:information_source: The beacons must be configured with the tools provides by the Beacon manufacturer. Very often these tools are Smartphone apps that configure the beacon via Bluetooth. Make sure that the app for your smartphone type (whether it's Android or iOS) exists.  
+:information_source: Some beacons must be configured via NFC; in this case, make sure your smartphone has a NFC reader.
 ## Beacon configuration
 Beacons are not just proximity devices. They are versatile devices used on several application fields (location services, contact tracing, asset tracking, ...). As such, they have many configuration parameters to better fit the application context.  
 You must properly configure your beacon parameters in order to achieve the expected performances with Beacon app.  
 Next sections provide useful information about beacon parameters and helps you set correct parameter values.  
-## Configuration: iBeacon or Eddystone? 
+## iBeacon or Eddystone? 
 You can freely choose your preferred protocol. If you own an iPhone and aim to use the beacon with other apps of your smartphone, the most natural choice is iBeacon. If you own an Android smartphone, for the same reason the most obvious choice is Eddystone. Both protocols require an unique identifier. In some cases, the beacon is factory-configurated with an unique identifier. In other cases, the configuration app requires you provider an unique identifier. The unique identifier required by iBeacon and Eddystone is a hexadecimal string (a string composed by digits and letters from a to f, case insensitive) whose length is 32 chars. How to generate a string supposed to be unique in the world? You can visit the site http://www.uuidgenerator.net in order to obtain as much unique identifiers as you want.
 The site generates unique identifiers in UUID format that is exactly the format expected by iBeacon. For example:  
 `0a29e767-b86f-4894-9a5a-e2c7c9137f78`  
