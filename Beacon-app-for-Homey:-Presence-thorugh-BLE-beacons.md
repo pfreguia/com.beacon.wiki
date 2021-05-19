@@ -16,11 +16,12 @@ The following table reports some characteristics of beacons tested with the Beac
 | Manufacturer | Models| iBeacon | Eddystone UID | Eddystone EID (secure, not-trackable version of Eddystone protocol) | Battery type and level in Homey | Pros | Cons | Max range (Through concrete) |
  --- | --- | --- | --- | --- | --- | --- | --- | ---
 | [BlueUp](https://www.blueupbeacons.com/index.php?page=products) | Mini, Maxi, Forte, Tag, Sensor, Card | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | :heavy_check_mark: | Very complete, they run out of the box | Cheap appearance | |
+| [Feasycom](https://www.feasycom.net/beacon/) | FSC-BP108 | :heavy_check_mark: | :heavy_check_mark: | | :heavy_check_mark: | Small, waterproof, Bluetooth 5.1 | Not very strong signal | |
 | iTag | | | | | | | | 5m |
 | Keeper | | | | | | | | 8m |
 | Lapa | | | | | | | | ?m |
 | [Minew](https://www.minew.com/bluetooth-beacons) | C6, E8 | :heavy_check_mark: | :heavy_check_mark: | | :heavy_check_mark: | Compact casing, good price | Not very strong signal | |
-| Needis | Min | | | | | | | 3m |
+| Needis | Mini | | | | | | | 3m |
 | Tile | Mate, Pro | | | | | | | 8m |
 | [Teltonika](https://teltonika-networks.com/products/accessories/bluetooth-sensors/) or [ELA Innovation](https://elainnovation.com/products-catalog/?lang=en) | Blue Slim ID | :heavy_check_mark: | :heavy_check_mark: | | | Very thin (2.4 mm), waterproof | Expensive (the battery is not replaceable) | | 
 
@@ -63,8 +64,17 @@ The following table might help you choose the correct value.
 | 4 dBm | 70 |
 
 If you are uncertain about the correct value, we recommend you a 0 dBm power value.
+## <img src="https://github.com/koktaildotcom/com.beacon/blob/master/assets/icon.svg" alt="drawing" width="20"/> Security
+A beacon is a simple device that constantly emits the same radio signal. Furthermore, all communication with a beacon happens “in the clear” and isn’t encrypted.
+Anyone can listen to your beacon and captures your beacons’ identifier.
+Having captured the information, an attacker may also clone your beacons. Cloning consists of copying your beacon configuration and putting it into another beacon to mislead Homey.
+Hasn’t any manufacturer fixed this security issue? The solution is conceptually simple but it is difficult to put it into practice.  
+The solution is to use a pseudo-random identifier that changes periodically.....
+
+
+
 ## <img src="https://github.com/koktaildotcom/com.beacon/blob/master/assets/icon.svg" alt="drawing" width="20"/> Final caveats
-The beacons (except Eddystone EID) might be tracked and duplicated. Do not use the presence in flows that weaken the home security. Some good automation examples:
+The beacons might be tracked and cloned. Do not use the presence in flows that weaken the home security. Some good automation examples:
 * When the first person came home, turn the heating on: OK (not related to home security).
 * When the last person left home, lock the door lock: OK (home security enhancement).
 * At 11 PM, if all family members are at home, arm the outdoor alarm system: OK (home security improvement).
