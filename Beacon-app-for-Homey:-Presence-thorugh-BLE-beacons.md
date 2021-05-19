@@ -65,16 +65,17 @@ The following table might help you choose the correct value.
 
 If you are uncertain about the correct value, we recommend you a 0 dBm power value.
 ## <img src="https://github.com/koktaildotcom/com.beacon/blob/master/assets/icon.svg" alt="drawing" width="20"/> Security
-A beacon is a simple device that constantly emits the same radio signal. Furthermore, all communication with a beacon happens “in the clear” and isn’t encrypted.
-Anyone can listen to your beacon and captures your beacons’ identifier.
-Having captured the information, an attacker may also clone your beacons. Cloning consists of copying your beacon configuration and putting it into another beacon to mislead Homey.
-Hasn’t any manufacturer fixed this security issue? The solution is conceptually simple but it is difficult to put it into practice.  
-The solution is to use a pseudo-random identifier that changes periodically.....
-
-
-
+A beacon is a simple device that constantly emits the same identifier as a Bluetooth signal. Furthermore, all communication with a beacon happens “in the clear” and isn’t encrypted. Anyone can listen to your beacon and captures your beacons’ identifier.  
+Having captured the information, an attacker may clone your beacons. Cloning consists of copying your beacon configuration and putting it into another beacon to mislead your Homey.  
+Hasn’t any manufacturer fixed this security issue?  
+The solution is to use a pseudo-random identifier that changes periodically. Only authorized apps in possession of a special key can resolve the pseudo-random to a “real” one.  
+The solution is conceptually simple but it is difficult to put it into practice.  
+A quite complex centralized infrastructure is needed: the core is a public resolver service for registered beacons; it involves a registration process for sharing an encryption key between service and beacon. The registration process involves an authentication and authorization process (only authorized users can register their beacons; only authorized apps can resolve the real identity of a previously registered beacon). 
+The beacon itself needs a special firmware; it must store in a secure way the shared encryption key; it must implement a time counter for rotating the advertised pseudo-random identifier; the time counter must be able to recover from a power loss condition.
+Today, only a few manufacturers provide secure beacons: Tile (since 2019) and Apple Airtag (since 2021) with their “closed” tracking solutions (not presence solutions); Kontakt.io provides an “open” solution with a public SDK and a public discover services that works with their beacons. In 2016 Google proposed the Eddystone EID solution but recently the service has been downsized several times (too complex for manufacturer, developers and users?)  
+To sum up, today the Beacon App is not able to provide a “secure” solution. If Beacon App users were interested, the only way forward would be the Kontakt.io beacons.
 ## <img src="https://github.com/koktaildotcom/com.beacon/blob/master/assets/icon.svg" alt="drawing" width="20"/> Final caveats
 The beacons might be tracked and cloned. Do not use the presence in flows that weaken the home security. Some good automation examples:
 * When the first person came home, turn the heating on: OK (not related to home security).
 * When the last person left home, lock the door lock: OK (home security enhancement).
-* At 11 PM, if all family members are at home, arm the outdoor alarm system: OK (home security improvement).
+* At 11 PM, if all family members are at home, arm the outdoor alarm system: OK (another home security improvement).
